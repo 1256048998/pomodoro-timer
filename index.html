@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>25:00 · 番茄时钟</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card" aria-labelledby="app-title">
+      <header class="brand">
+        <span class="brand-icon" data-icon="tomato" data-size="24"></span>
+        <h1 id="app-title" class="brand-title">番茄时钟</h1>
+      </header>
+
+      <div class="mode-tabs" role="tablist" aria-label="模式切换">
+        <button
+          class="mode-tab is-active"
+          data-mode="work"
+          role="tab"
+          aria-selected="true"
+        >
+          工作
+        </button>
+        <button
+          class="mode-tab"
+          data-mode="short"
+          role="tab"
+          aria-selected="false"
+        >
+          短休息
+        </button>
+        <button
+          class="mode-tab"
+          data-mode="long"
+          role="tab"
+          aria-selected="false"
+        >
+          长休息
+        </button>
+      </div>
+
+      <div class="timer-wrap">
+        <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-bg" cx="110" cy="110" r="100" />
+          <circle class="ring-fg" cx="110" cy="110" r="100" />
+        </svg>
+        <div class="timer-center">
+          <div id="time" class="time" role="timer" aria-live="polite">
+            25:00
+          </div>
+          <div id="round-info" class="round-info">第 1 个番茄 · 共 4 个</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-start" class="btn btn-primary" aria-label="开始或暂停">
+          <span class="btn-icon" data-icon="play" data-size="18"></span>
+          <span class="btn-label">开始</span>
+        </button>
+        <button id="btn-reset" class="btn" aria-label="重置当前阶段">
+          <span class="btn-icon" data-icon="refresh" data-size="18"></span>
+          <span class="btn-label">重置</span>
+        </button>
+        <button id="btn-skip" class="btn" aria-label="跳到下一阶段">
+          <span class="btn-icon" data-icon="go-end" data-size="18"></span>
+          <span class="btn-label">跳过</span>
+        </button>
+      </div>
+
+      <div class="today">
+        <span class="today-icon" data-icon="tomato" data-size="16"></span>
+        今日完成：<span id="today-count">0</span>
+        <span id="today-tomatoes" class="tomatoes" aria-hidden="true"></span>
+      </div>
+
+      <section class="tasks" aria-label="任务列表">
+        <form id="task-form" class="task-form">
+          <input
+            id="task-input"
+            class="task-input"
+            type="text"
+            placeholder="添加一个任务…"
+            maxlength="80"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-add" aria-label="添加任务">
+            <span class="btn-icon" data-icon="plus" data-size="20"></span>
+          </button>
+        </form>
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+
+      <p class="hint">
+        <span class="hint-icon" data-icon="keyboard" data-size="14"></span>
+        空格 开始/暂停 · R 重置
+      </p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
